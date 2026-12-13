@@ -6,8 +6,14 @@
         "hidden": false
     },
     {
-        "file": "C:/Users/mtsag/Downloads/Compositionalkernel/Compositionalkernel/src/mkde.cpp",
-        "file_last_write": 1797169386.0,
+        "file": "C:/Users/mtsag/Downloads/Compositionalkernel/src/dirikern.cpp",
+        "file_last_write": 1797171653.0,
+        "definitions": [],
+        "hidden": false
+    },
+    {
+        "file": "C:/Users/mtsag/Downloads/Compositionalkernel/src/mkde.cpp",
+        "file_last_write": 1797171653.0,
         "definitions": [],
         "hidden": false
     }

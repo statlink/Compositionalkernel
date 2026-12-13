@@ -2,6 +2,7 @@ cv.kern.compreg <- function(y, x, trans = "alfa", a = seq(0.1, by = 0.1), h = se
                             type = "gauss", nfolds = 10, folds = NULL, graph = FALSE, ncores = 1) {
 
   runtime <- proc.time()
+  y <- .dupl(y)  ;  x <- .dupl(x)  ## protect the caller's data
 
   if ( is.matrix(y) )  {
     n <- dim(y)[1]
