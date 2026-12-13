@@ -68,6 +68,6 @@ Christos Adam \email{pada4m4@gmail.com}.
 x <- as.matrix(iris[, 1:3])
 x <- x / rowSums(x)
 x <- x[!duplicated(x), ]
-comp.kerncontour(x, type = "alr", n = 40)
+comp.kerncontour(x, type = "alr", n = 40, cont.line=T)
 }
 
