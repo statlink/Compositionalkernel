@@ -1,4 +1,5 @@
-#useDynLib(pchc, .registration = TRUE)
+useDynLib(Compositionalkernel, .registration = TRUE)
+importFrom("Rcpp", evalCpp)
 
 importFrom("Compositional", akern.reg, akernreg.tune, comp.kerncontour)
 importFrom("CompositionalPDA", alfa, ait, bc, chi)
@@ -8,5 +9,4 @@ importFrom("rangen", Sample.int)
 importFrom("Rfast", rowsums, rowmeans, colVars, colmeans)
 
 exportPattern("^[[:alpha:]]+")
-exportPattern("^[^\\.]")
 

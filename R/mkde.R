@@ -1,4 +1,5 @@
-mkde <- function(x, h = "silverman") {
+mkde <- function(x, h = "silverman", ncores = 1) {
+  x <- as.matrix(x)
   n <- dim(x)[1]  ;  p <- dim(x)[2]
   s <- Rfast::colVars(x, std = TRUE)
   m <- Rfast::colmeans(x)
@@ -11,8 +12,12 @@ mkde <- function(x, h = "silverman") {
       h <- a * ( 4/(p + 2) )^( 1/(p + 4) ) * n^( -1/(p + 4) )
     } else if ( h == "scott" ) {
       h <- n^( -1/(p + 4) )
-    } else stop("h must be a number, 'silverman' or 'scott'")
+    } else if ( h == "cv" ) {
+      h <- .mkde.cv(z, s, ncores = ncores)$hopt
+    } else stop("h must be a number, 'silverman', 'scott' or 'cv'")
   }
-  d <- Rfast::Dist(z, square = TRUE) / (2 * h^2)
-  ( Rfast::colsums( exp(-d) ) - 1 ) / ( (n - 1) * h^p * prod(s) * (2 * pi)^(0.5 * p) )
+  if ( !is.numeric(h) || length(h) != 1 || h <= 0 )
+    stop("h must be a single positive number, 'silverman', 'scott' or 'cv'")
+  f <- .mkde_cpp(z, h, as.integer(ncores) )   ## leave-one-out kernel sums
+  f / ( (n - 1) * h^p * prod(s) * (2 * pi)^(0.5 * p) )
 }

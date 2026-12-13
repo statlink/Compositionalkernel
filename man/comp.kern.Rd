@@ -9,7 +9,7 @@ Multivariate kernel density estimation for compositional data.
 }
 
 \usage{
-comp.kern(x, type= "alr", h = NULL, thumb = "silverman")
+comp.kern(x, type = "alr", h = "silverman", ncores = 1)
 }
 
 \arguments{
@@ -21,14 +21,12 @@ The type of trasformation used, either the additive log-ratio ("alr"), the
 isometric log-ratio ("ilr") or the pivot coordinate ("pivot") transformation.
 }
 \item{h}{
-The bandwidh value. It can be a single value, which is turned into a vector and
-then into a diagonal matrix, or a vector which is turned into a diagonal matrix.
-If it is NULL, then you need to specify the "thumb" argument below.
+The bandwidth. Either a single positive number, "silverman" or "scott" for
+the respective rules of thumb, or "cv" for cross-validation. See \code{\link{mkde}} for more details.
 }
-\item{thumb}{
-Do you want to use a rule of thumb for the bandwidth parameter? If no, leave
-the "h" NULL and put "estim" for maximum likelihood cross-validation, "scott"
-or "silverman" for Scott's and Silverman's rules of thumb respectively.
+\item{ncores}{
+The number of cores to use. If greater than 1, the computations are carried
+out in parallel.
 }
 }
 
@@ -62,7 +60,7 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 %%  ~~further notes~~
 %}
 \seealso{
-\code{\link{comp.kerncontour}
+\code{\link{mkde}, \link{comp.kerncontour}
 }
 }
 
