@@ -1,5 +1,6 @@
-comp.kern <- function(x, type = "alr", h = NULL, thumb = "silverman") {
-
-  Compositional::comp.kern(x, type, h, thumb)
-
+comp.kern <- function(x, type = "alr", h = "silverman") {
+  if (type == "alr") {  ## additive log-ratio transformation
+    y <- Compositional::alr(x)
+  } else  y <- alfa(x, 0)$aff
+  Compositionalkernel::mkde(y, h = h)
 }
