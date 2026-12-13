@@ -35,8 +35,8 @@ the average leave-one-out log-density, as computed by \code{\link{mkde}}, is fou
 with \code{\link{optimize}}. The bandwidth is on the standardized scale, so it can
 be passed directly to \code{\link{mkde}}.
 
-Duplicated observations make the criterion unbounded as h tends to 0, so they
-should be removed first.
+Each observation leaves out itself and all of its exact duplicates, so that
+repeated observations do not drive the bandwidth towards the lower limit.
 }
 
 \value{

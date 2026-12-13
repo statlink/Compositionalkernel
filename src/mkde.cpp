@@ -2,6 +2,8 @@
 // on standardized data. Memory O(n p): no n x n distance matrix is formed.
 // Each point's (leave-one-out) kernel sum is computed independently, so the
 // loop over points is parallelized with OpenMP when ncores > 1.
+// With skipdup = TRUE, exact duplicates of a point are also left out
+// (used for the cross-validation of h, so that ties do not drive h to 0).
 
 #include <Rcpp.h>
 #include <vector>
@@ -13,7 +15,7 @@
 using namespace Rcpp;
 
 // [[Rcpp::export(.mkde_cpp)]]
-NumericVector mkde_cpp(NumericMatrix z, double h, int ncores = 1) {
+NumericVector mkde_cpp(NumericMatrix z, double h, int ncores = 1, bool skipdup = false) {
   const int n = z.nrow(), p = z.ncol();
   if ( ncores < 1 )  ncores = 1;
 
@@ -41,6 +43,7 @@ NumericVector mkde_cpp(NumericMatrix z, double h, int ncores = 1) {
         const double t = zi[j] - zk[j];
         d += t * t;
       }
+      if ( skipdup && d == 0.0 )  continue;   // leave exact duplicates out too
       s += std::exp( -a * d );
     }
     fp[i] = s;

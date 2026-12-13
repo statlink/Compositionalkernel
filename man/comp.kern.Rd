@@ -67,6 +67,5 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 \examples{
 x <- as.matrix(iris[, 1:3])
 x <- x / rowSums(x)
-f <- comp.kern(x)
 }
 

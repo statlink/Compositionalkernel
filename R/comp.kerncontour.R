@@ -17,14 +17,14 @@ comp.kerncontour <- function(x, type = "alr", n = 50, cont.line = FALSE, ncores 
   ha <- t( Compositional::helm(3) )
 
   if ( !type %in% c("alr", "ilr") )  stop("type must be either 'alr' or 'ilr'")
-  if ( type == "alr" )  z <- Compositional::alr(x)  ## alr transformation
+  if ( type == "alr" )  z <- log( x[, -1] / x[, 1] )  ## alr transformation
   if ( type == "ilr" ) {  ## isometric log-ratio transformation
     zx <- log(x)
     z <- zx - Rfast::rowmeans( zx )
     z <- z %*% ha
   }
-  if ( anyDuplicated(z) > 0 )
-    warning("x contains duplicated rows; the cross-validated h may collapse towards its lower limit")
+  if ( any( !is.finite(z) ) )
+    stop("the log-ratios contain NA, NaN or infinite values (e.g. zero components)")
 
   m <- Rfast::colmeans(z)
   s <- Rfast::colVars(z, std = TRUE)
@@ -35,13 +35,16 @@ comp.kerncontour <- function(x, type = "alr", n = 50, cont.line = FALSE, ncores 
   x2 <- seq(0.001, sqrt3/2 - 0.001, length = n)
   mat <- matrix(nrow = n, ncol = n)
 
-  ## grid points that lie inside the triangle
+  ## all grid points; those outside the triangle are moved just inside it,
+  ## so the colours reach the edges, and the outside is masked when plotting
   a1 <- rep(x1, times = n)  ;  a2 <- rep(x2, each = n)
-  ina <- which( a2 < sqrt3 * a1  &  a2 < sqrt3 * (1 - a1) )
-  w3 <- 2 * a2[ina] / sqrt3
-  w2 <- a1[ina] - a2[ina] / sqrt3
+  ina <- seq_len(n * n)
+  w3 <- 2 * a2 / sqrt3
+  w2 <- a1 - a2 / sqrt3
   w1 <- 1 - w2 - w3
   w <- cbind(w1, w2, w3)
+  w[w < 1e-4] <- 1e-4
+  w <- w / Rfast::rowsums(w)
   if ( type == "alr" )  y <- log( w[, -1] / w[, 1] )  ## alr transformation
   if ( type == "ilr" ) {  ## isometric log-ratio transformation
     y <- log(w)
@@ -93,6 +96,10 @@ if ( !is.null(nam2) )  nam <- nam2
                                                          "red") ),
                   # Adjust axes to points
                    plot.axes = {
+                     ## mask the area outside the triangle
+                     polygon( c(-0.2, 0, 0.5, -0.2), c(0, 0, sqrt3/2, 1.2), col = "white", border = NA );
+                     polygon( c(1.2, 1, 0.5, 1.2), c(0, 0, sqrt3/2, 1.2), col = "white", border = NA );
+                     polygon( c(-0.2, 1.2, 1.2, -0.2), c(sqrt3/2, sqrt3/2, 1.2, 1.2), col = "white", border = NA );
                                ## Manual axes
                                # Axis 1
                                 text(b_x1, b_y1,
@@ -122,10 +129,10 @@ if ( !is.null(nam2) )  nam <- nam2
                                 points(b[, 1], b[, 2],
                                        type = "l",
                                        lwd = 2,
-                                       col = "black");
+                                       col = "black", pch = 20);
 
                        # Add 3-part compositional data
-                          points(da[, 1], da[, 2], col = "black");
+                          points(da[, 1], da[, 2], col = "black", pch = 20);
                           # Show corner titles
                            text( b[1, 1], b[1, 2] + 0.07, nam[3], cex = 1, col = "black", font = 2 );
                            text( b[2:3, 1], b[2:3, 2] - 0.07, nam[1:2], cex = 1, col = "black", font = 2 );

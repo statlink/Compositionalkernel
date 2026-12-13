@@ -65,9 +65,8 @@ Christos Adam \email{pada4m4@gmail.com}.
 }
 
 \examples{
-x <- as.matrix(iris[, 1:3])
+x <- matrix(rgamma(300, 1, 3), ncol = 3)
 x <- x / rowSums(x)
-x <- x[!duplicated(x), ]
-comp.kerncontour(x, type = "alr", n = 40, cont.line=T)
+comp.kerncontour(x, type = "alr", n = 100, cont.line = TRUE)
 }
 
