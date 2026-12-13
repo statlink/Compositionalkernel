@@ -41,16 +41,16 @@ point is computed in parallel (OpenMP).
 }
 
 \details{
-The Dirichlet kernel density estimate at a composition \eqn{\bm{s}} is
+The Dirichlet kernel density estimate at a composition \eqn{\bm{s}}{s} is
 \deqn{\hat{f}(\bm{s}) = \frac{1}{n}\sum_{i=1}^n \text{Dir}\left(\bm{x}_i ;
-\bm{s}/h + \bm{1}\right),}
-that is, the average of the Dirichlet densities with parameters \eqn{\bm{s}/h + \bm{1}}
+\bm{s}/h + \bm{1}\right),}{f_hat(s) = (1/n) sum_i Dir(x_i ; s/h + 1),}
+that is, the average of the Dirichlet densities with parameters \eqn{\bm{s}/h + \bm{1}}{s/h + 1}
 evaluated at the observations (Aitchison and Lauder, 1985; Ouimet and
 Tolosana-Delgado, 2022). The kernel adapts its shape to the location in the
 simplex, so there is no boundary bias and no transformation of the data is needed.
 
 Zero values are allowed: a zero component of an observation contributes
-\eqn{0^0 = 1} when the corresponding component of \eqn{\bm{s}} is zero, and the
+\eqn{0^0 = 1} when the corresponding component of \eqn{\bm{s}}{s} is zero, and the
 kernel is 0 otherwise.
 
 The computations are carried out in C++, one evaluation point at a time, with a
@@ -59,7 +59,7 @@ matrix is never formed, so the memory requirements are of order
 \eqn{(n + m)D}.
 
 \code{dirikern.lcv()} selects the bandwidth by maximising the leave-one-out
-log-likelihood \eqn{\sum_{i=1}^n \log \hat{f}_{-i}(\bm{x}_i)}.
+log-likelihood \eqn{\sum_{i=1}^n \log \hat{f}_{-i}(\bm{x}_i)}{sum_i log f_hat_{-i}(x_i)}.
 }
 
 \value{

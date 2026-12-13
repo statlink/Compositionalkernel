@@ -1,0 +1,28 @@
+## Nadaraya-Watson regression with compositional predictors using the
+## Jensen-Shannon divergence kernel, w_i(s) = exp( -gamma * JS(x_i, s) ).
+## Zeros are allowed. The computations are carried out in C++ one point at a
+## time, so no n x n or m x n divergence matrix is formed.
+
+js.compreg <- function(xnew, y, x, gamma = c(1, 5, 10, 20, 50, 100), ncores = 1) {
+  x <- as.matrix(x)
+  if ( is.null( dim(xnew) ) )  xnew <- matrix(xnew, nrow = 1)
+  xnew <- as.matrix(xnew)
+  .diricheck(x, "x")  ;  .diricheck(xnew, "xnew")
+  ym <- as.matrix(y)
+  if ( any( !is.finite(ym) ) )  stop("y contains NA, NaN or infinite values")
+  if ( !is.numeric(gamma) || any(gamma <= 0) )  stop("gamma must contain positive values")
+  q <- dim(ym)[2]  ;  G <- length(gamma)
+  est <- .jsnw_cpp(x, ym, xnew, gamma, as.integer(ncores), FALSE)
+  if ( q == 1 ) {
+    colnames(est) <- paste("gamma", gamma, sep = "=")
+    return(est)
+  }
+  res <- lapply( 1:G, function(t) {
+    e <- est[, (t - 1) * q + 1:q, drop = FALSE]
+    colnames(e) <- colnames(ym)
+    e
+  } )
+  names(res) <- paste("gamma", gamma, sep = "=")
+  res
+}
+

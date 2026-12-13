@@ -96,6 +96,22 @@ if ( !is.null(nam2) )  nam <- nam2
                                                          "red") ),
                   # Adjust axes to points
                    plot.axes = {
+                     # Add contour lines
+                         if ( cont.line ) {
+                           contour(x1, x2, mat,
+                                   pt = "s",
+                                  # Color of contour lines
+                                  # Otherwise par(fg = NA) will
+                                  # disappear them...
+                                   col="black",
+                                  # Number of levels
+                                   nlevels = 10,
+                                  # Size of contour numbers
+                                   labcex = 0.8,
+                                  # Width of contour lines
+                                   lwd = 1.5,
+                                   add = TRUE)
+                         }
                      ## mask the area outside the triangle
                      polygon( c(-0.2, 0, 0.5, -0.2), c(0, 0, sqrt3/2, 1.2), col = "white", border = NA );
                      polygon( c(1.2, 1, 0.5, 1.2), c(0, 0, sqrt3/2, 1.2), col = "white", border = NA );
@@ -136,22 +152,6 @@ if ( !is.null(nam2) )  nam <- nam2
                           # Show corner titles
                            text( b[1, 1], b[1, 2] + 0.07, nam[3], cex = 1, col = "black", font = 2 );
                            text( b[2:3, 1], b[2:3, 2] - 0.07, nam[1:2], cex = 1, col = "black", font = 2 );
-                           # Add contour lines
-                               if ( cont.line ) {
-                                 contour(x1, x2, mat,
-                                         pt = "s",
-                                        # Color of contour lines
-                                        # Otherwise par(fg = NA) will
-                                        # disappear them...
-                                         col="black",
-                                        # Number of levels
-                                         nlevels = 10,
-                                        # Size of contour numbers
-                                         labcex = 0.8,
-                                        # Width of contour lines
-                                         lwd = 1.5,
-                                         add = TRUE)
-                               }
                   },
 
                   # Legend tick lines

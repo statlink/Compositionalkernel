@@ -8,7 +8,7 @@ importFrom("grDevices", colorRampPalette)
 importFrom("kernreg", kern_reg, kernreg.tune)
 importFrom("rangen", Sample.int)
 importFrom("Rfast", rowsums, rowmeans, colVars, colmeans)
-importFrom("stats", optimize, quantile)
+importFrom("stats", optimize, quantile, median)
 
 exportPattern("^[[:alpha:]]+")
 

@@ -110,6 +110,6 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 \examples{
 y <- iris[, 1]
 x <- iris[, 2:4]
-mod <- cv.kern.compreg(y, x, a = c(0.1,0.2,0.3), h = c(0.1, 0.2, 0.3) )
+mod <- cv.kern.compreg(y, x, a = c(0.1,0.2,0.3), h = c(0.1, 0.2, 0.3), graph = TRUE )
 }
 

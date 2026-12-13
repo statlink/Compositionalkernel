@@ -5,6 +5,14 @@
     .Call(`_Compositionalkernel_dirikern_cpp`, x, s, h, ncores, loo)
 }
 
+.jsnw_cpp <- function(x, y, xnew, gamma, ncores = 1L, loo = FALSE) {
+    .Call(`_Compositionalkernel_jsnw_cpp`, x, y, xnew, gamma, ncores, loo)
+}
+
+.jspairs_cpp <- function(x) {
+    .Call(`_Compositionalkernel_jspairs_cpp`, x)
+}
+
 .mkde_cpp <- function(z, h, ncores = 1L, skipdup = FALSE) {
     .Call(`_Compositionalkernel_mkde_cpp`, z, h, ncores, skipdup)
 }

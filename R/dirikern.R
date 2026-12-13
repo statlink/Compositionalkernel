@@ -8,16 +8,8 @@
 ## h  : bandwidth (> 0)
 ## The kernel sums are computed in C++, one evaluation point at a time.
 
-.diricheck <- function(x, what = "x") {
-  if ( any( !is.finite(x) ) )  stop( what, " contains NA, NaN or infinite values" )
-  if ( any(x < 0) )  stop( what, " contains negative values" )
-  if ( any( abs( Rfast::rowsums(x) - 1 ) > 1e-6 ) )
-    stop( "the rows of ", what, " must sum to 1" )
-}
-
 dirikern <- function(x, h, s = x, ncores = 1) {
   x <- as.matrix(x)  ;  s <- as.matrix(s)
-  .diricheck(x, "x")  ;  .diricheck(s, "s")
   if ( !is.numeric(h) || length(h) != 1 || h <= 0 )  stop("h must be a single positive number")
   exp( .dirikern_cpp(x, s, h, as.integer(ncores), FALSE) ) / dim(x)[1]
 }
@@ -25,13 +17,11 @@ dirikern <- function(x, h, s = x, ncores = 1) {
 ## bandwidth by maximum likelihood (leave-one-out) cross-validation
 dirikern.lcv <- function(x, h = NULL, graph = FALSE, ncores = 1) {
   x <- as.matrix(x)
-  .diricheck(x, "x")
   n <- dim(x)[1]
   ncores <- as.integer(ncores)
   cvf <- function(h)  sum( .dirikern_cpp(x, x, h, ncores, TRUE) - log(n - 1) )
   if ( is.null(h) ) {
-    mod <- optimize( function(lh) cvf( exp(lh) ), c(log(1e-4), log(2)),
-                     maximum = TRUE )
+    mod <- optimize( function(lh) cvf( exp(lh) ), c(log(1e-4), log(2)), maximum = TRUE )
     return( list(h = exp(mod$maximum), lcv = mod$objective) )
   }
   lcv <- sapply(h, cvf)

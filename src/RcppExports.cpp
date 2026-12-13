@@ -25,6 +25,33 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// jsnw_cpp
+NumericMatrix jsnw_cpp(NumericMatrix x, NumericMatrix y, NumericMatrix xnew, NumericVector gamma, int ncores, bool loo);
+RcppExport SEXP _Compositionalkernel_jsnw_cpp(SEXP xSEXP, SEXP ySEXP, SEXP xnewSEXP, SEXP gammaSEXP, SEXP ncoresSEXP, SEXP looSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type xnew(xnewSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type gamma(gammaSEXP);
+    Rcpp::traits::input_parameter< int >::type ncores(ncoresSEXP);
+    Rcpp::traits::input_parameter< bool >::type loo(looSEXP);
+    rcpp_result_gen = Rcpp::wrap(jsnw_cpp(x, y, xnew, gamma, ncores, loo));
+    return rcpp_result_gen;
+END_RCPP
+}
+// jspairs_cpp
+NumericVector jspairs_cpp(NumericMatrix x);
+RcppExport SEXP _Compositionalkernel_jspairs_cpp(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(jspairs_cpp(x));
+    return rcpp_result_gen;
+END_RCPP
+}
 // mkde_cpp
 NumericVector mkde_cpp(NumericMatrix z, double h, int ncores, bool skipdup);
 RcppExport SEXP _Compositionalkernel_mkde_cpp(SEXP zSEXP, SEXP hSEXP, SEXP ncoresSEXP, SEXP skipdupSEXP) {
@@ -56,6 +83,8 @@ END_RCPP
 
 static const R_CallMethodDef CallEntries[] = {
     {"_Compositionalkernel_dirikern_cpp", (DL_FUNC) &_Compositionalkernel_dirikern_cpp, 5},
+    {"_Compositionalkernel_jsnw_cpp", (DL_FUNC) &_Compositionalkernel_jsnw_cpp, 6},
+    {"_Compositionalkernel_jspairs_cpp", (DL_FUNC) &_Compositionalkernel_jspairs_cpp, 1},
     {"_Compositionalkernel_mkde_cpp", (DL_FUNC) &_Compositionalkernel_mkde_cpp, 4},
     {"_Compositionalkernel_mkde_eval_cpp", (DL_FUNC) &_Compositionalkernel_mkde_eval_cpp, 4},
     {NULL, NULL, 0}

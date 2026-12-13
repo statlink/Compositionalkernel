@@ -1,0 +1,38 @@
+cv.js.compreg <- function(y, x, gamma = NULL, nfolds = 10, folds = NULL,
+                          graph = FALSE, ncores = 1) {
+  runtime <- proc.time()
+  x <- as.matrix(x)
+  .diricheck(x, "x")
+  ym <- as.matrix(y)
+  if ( any( !is.finite(ym) ) )  stop("y contains NA, NaN or infinite values")
+  n <- dim(x)[1]  ;  q <- dim(ym)[2]
+  if ( dim(ym)[1] != n )  stop("y and x must have the same number of observations")
+  ncores <- as.integer(ncores)
+
+  if ( is.null(gamma) ) {  ## data-driven grid, large values
+    ind <- if ( n > 2000 )  round( seq(1, n, length = 2000) )  else  1:n
+    gamma <- 2^(0:16) / median( .jspairs_cpp( x[ind, , drop = FALSE] ) )
+  }
+  lg <- length(gamma)
+
+  if ( is.null(folds) )  folds <- Compositionalkernel::makefolds(1:n, nfolds = nfolds, stratified = FALSE)
+  pred <- matrix(NA, n, q * G)
+  for ( k in seq_along(folds) ) {
+    te <- folds[[ k ]]
+    pred[te, ] <- .jsnw_cpp(x[-te, , drop = FALSE], ym[-te, , drop = FALSE],
+                            x[te, , drop = FALSE], gamma, ncores, FALSE)
+  }
+
+  mspe <- numeric(lg)
+  for ( i in 1:lg )  mspe[i] <- mean( Rfast::rowsums( ( ym - pred[, (i - 1) * q + 1:q, drop = FALSE] )^2 ) )
+  names(mspe) <- paste("gamma=", gamma, sep = "")
+  runtime <- proc.time() - runtime
+
+  if ( graph ) {
+    plot(gamma, mspe, log = "x", type = "b", pch = 20, xlab = expression(gamma),
+         ylab = "MSPE", cex.lab = 1.2, cex.axis = 1.2)
+    abline(v = gamma[ which.min(mspe) ], col = "grey", lwd = 2)
+  }
+  list( mspe = mspe, performance = min(mspe), opt.gamma = gamma[ which.min(mspe) ],
+        runtime = runtime )
+}

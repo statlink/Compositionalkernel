@@ -7,13 +7,19 @@
     },
     {
         "file": "C:/Users/mtsag/Downloads/Compositionalkernel/src/dirikern.cpp",
-        "file_last_write": 1797171653.0,
+        "file_last_write": 1797174041.0,
+        "definitions": [],
+        "hidden": false
+    },
+    {
+        "file": "C:/Users/mtsag/Downloads/Compositionalkernel/src/jsreg.cpp",
+        "file_last_write": 1797174041.0,
         "definitions": [],
         "hidden": false
     },
     {
         "file": "C:/Users/mtsag/Downloads/Compositionalkernel/src/mkde.cpp",
-        "file_last_write": 1797171653.0,
+        "file_last_write": 1797174041.0,
         "definitions": [],
         "hidden": false
     }
