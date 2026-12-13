@@ -7,7 +7,7 @@ Authors@R: person("Michail", "Tsagris", role = c("aut", "cre"), email = "mtsagri
 Author: Michail Tsagris [aut, cre]
 Maintainer: Michail Tsagris <mtsagris@uoc.gr>
 Depends: R (>= 4.0)
-Imports: Compositional, CompositionalPDA, graphics, kernreg, Rcpp, Rfast, Rfast2, rangen
+Imports: Compositional, CompositionalPDA, graphics, grDevices, kernreg, Rcpp, Rfast, Rfast2, rangen
 LinkingTo: Rcpp
 Description: Compositional data analysis using kernel related functions. Regression with compositional responses, or compositional pedictors, and kernel density estimation. Some relevant papers are Tsagris M., Alenazi A. and Stewart C. (2023) <doi:10.1007/s11222-023-10277-5>, and Tsagris M.T., Preston S. and Wood A.T.A. (2011) <doi:10.48550/arXiv.1106.1451>.  
 License: GPL (>= 2)

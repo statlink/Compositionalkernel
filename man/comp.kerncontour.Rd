@@ -9,7 +9,7 @@ Contour plot of the kernel density estimate in \eqn{S^2}.
 }
 
 \usage{
-comp.kerncontour(x, type = "alr", n = 50, cont.line = FALSE)
+comp.kerncontour(x, type = "alr", n = 50, cont.line = FALSE, ncores = 1)
 }
 
 \arguments{
@@ -25,12 +25,19 @@ The number of grid points to consider, over which the density is calculated.
 \item{cont.line}{
 Do you want the contour lines to appear? If yes, set this TRUE.
 }
+\item{ncores}{
+The number of cores to use. If greater than 1, the bandwidth selection and the
+density at the grid points are computed in parallel (OpenMP).
+}
 }
 
 \details{
-The alr or the ilr transformation are applied to the compositional data. Then, the optimal bandwidth using maximum
-likelihood cross-validation is chosen. The multivariate normal kernel density is calculated for a grid of points.
-Those points are the points on the 2-dimensional simplex. Finally the contours are plotted.
+The alr or the ilr transformation are applied to the compositional data. The
+transformed data are standardized and the optimal common bandwidth is chosen with
+maximum likelihood leave-one-out cross-validation (see \code{\link{mkde.tune}}).
+The kernel density of the transformed data is calculated for a grid of points on
+the 2-dimensional simplex and the contours are plotted. The computations are carried
+out in C++ one grid point at a time, so no large distance matrices are formed.
 }
 \value{
 A ternary diagram with the points and the kernel contour lines.
@@ -53,12 +60,14 @@ Christos Adam \email{pada4m4@gmail.com}.
 %}
 
 \seealso{
-\code{\link{comp.kern}
+\code{\link{comp.kern}, \link{mkde}, \link{mkde.tune}
 }
 }
 
 \examples{
 x <- as.matrix(iris[, 1:3])
 x <- x / rowSums(x)
+x <- x[!duplicated(x), ]
+comp.kerncontour(x, type = "alr", n = 40)
 }
 

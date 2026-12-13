@@ -23,9 +23,24 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// mkde_eval_cpp
+NumericVector mkde_eval_cpp(NumericMatrix z, NumericMatrix y, double h, int ncores);
+RcppExport SEXP _Compositionalkernel_mkde_eval_cpp(SEXP zSEXP, SEXP ySEXP, SEXP hSEXP, SEXP ncoresSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type z(zSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type y(ySEXP);
+    Rcpp::traits::input_parameter< double >::type h(hSEXP);
+    Rcpp::traits::input_parameter< int >::type ncores(ncoresSEXP);
+    rcpp_result_gen = Rcpp::wrap(mkde_eval_cpp(z, y, h, ncores));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_Compositionalkernel_mkde_cpp", (DL_FUNC) &_Compositionalkernel_mkde_cpp, 3},
+    {"_Compositionalkernel_mkde_eval_cpp", (DL_FUNC) &_Compositionalkernel_mkde_eval_cpp, 4},
     {NULL, NULL, 0}
 };
 

@@ -1,9 +1,10 @@
 useDynLib(Compositionalkernel, .registration = TRUE)
 importFrom("Rcpp", evalCpp)
 
-importFrom("Compositional", akern.reg, akernreg.tune, comp.kerncontour)
+importFrom("Compositional", akern.reg, akernreg.tune)
 importFrom("CompositionalPDA", alfa, ait, bc, chi)
-importFrom("graphics", legend, lines, mtext, abline, points)
+importFrom("graphics", legend, lines, mtext, abline, points, filled.contour, contour, text, axis, par)
+importFrom("grDevices", colorRampPalette)
 importFrom("kernreg", kern_reg, kernreg.tune)
 importFrom("rangen", Sample.int)
 importFrom("Rfast", rowsums, rowmeans, colVars, colmeans)

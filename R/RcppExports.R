@@ -5,3 +5,7 @@
     .Call(`_Compositionalkernel_mkde_cpp`, z, h, ncores)
 }
 
+.mkde_eval_cpp <- function(z, y, h, ncores = 1L) {
+    .Call(`_Compositionalkernel_mkde_eval_cpp`, z, y, h, ncores)
+}
+
