@@ -3,7 +3,7 @@ importFrom("Rcpp", evalCpp)
 
 importFrom("Compositional", akern.reg, akernreg.tune)
 importFrom("CompositionalPDA", alfa, ait, bc, chi)
-importFrom("graphics", legend, lines, mtext, abline, points, filled.contour, contour, text, axis, par, polygon)
+importFrom("graphics", legend, lines, mtext, abline, points, filled.contour, contour, text, axis, par, polygon, plot)
 importFrom("grDevices", colorRampPalette)
 importFrom("kernreg", kern_reg, kernreg.tune)
 importFrom("rangen", Sample.int)

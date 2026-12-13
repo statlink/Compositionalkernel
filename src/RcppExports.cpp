@@ -10,6 +10,21 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// dirikern_cpp
+NumericVector dirikern_cpp(NumericMatrix x, NumericMatrix s, double h, int ncores, bool loo);
+RcppExport SEXP _Compositionalkernel_dirikern_cpp(SEXP xSEXP, SEXP sSEXP, SEXP hSEXP, SEXP ncoresSEXP, SEXP looSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type s(sSEXP);
+    Rcpp::traits::input_parameter< double >::type h(hSEXP);
+    Rcpp::traits::input_parameter< int >::type ncores(ncoresSEXP);
+    Rcpp::traits::input_parameter< bool >::type loo(looSEXP);
+    rcpp_result_gen = Rcpp::wrap(dirikern_cpp(x, s, h, ncores, loo));
+    return rcpp_result_gen;
+END_RCPP
+}
 // mkde_cpp
 NumericVector mkde_cpp(NumericMatrix z, double h, int ncores, bool skipdup);
 RcppExport SEXP _Compositionalkernel_mkde_cpp(SEXP zSEXP, SEXP hSEXP, SEXP ncoresSEXP, SEXP skipdupSEXP) {
@@ -40,6 +55,7 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_Compositionalkernel_dirikern_cpp", (DL_FUNC) &_Compositionalkernel_dirikern_cpp, 5},
     {"_Compositionalkernel_mkde_cpp", (DL_FUNC) &_Compositionalkernel_mkde_cpp, 4},
     {"_Compositionalkernel_mkde_eval_cpp", (DL_FUNC) &_Compositionalkernel_mkde_eval_cpp, 4},
     {NULL, NULL, 0}
