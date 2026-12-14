@@ -43,7 +43,8 @@ cv.kern.compreg <- function(y, x, trans = "alfa", a = seq(0.1, by = 0.1), h = se
 
   runtime <- proc.time() - runtime
   if ( graph ) {
-    plot(h, mspe[1, ], xlab = "Bandwidth parameter (h)", ylab = "MSPE", cex.lab = 1.2, cex.axis = 1.2)
+    plot(h, mspe[1, ], xlab = "Bandwidth parameter (h)", ylab = "MSPE", cex.lab = 1.2, cex.axis = 1.2,
+	     ylim = c(min(mspe), max(mspe)) )
     abline(v = h, col = "lightgrey", lty = 2)
     abline(h = seq(min(mspe), max(mspe), length = 10), col = "lightgrey", lty = 2)
     for ( i in 1:la ) {

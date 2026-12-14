@@ -1,0 +1,24 @@
+{
+    "id": "4D74E8F5",
+    "path": "~/GitHub/Compositionalkernel/R/cv.kern.compreg.R",
+    "project_path": "R/cv.kern.compreg.R",
+    "type": "r_source",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1797269391302.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1797269230,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1797269230,
+    "read_only": false,
+    "read_only_alternatives": []
+}
